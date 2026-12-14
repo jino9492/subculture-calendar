@@ -33,9 +33,24 @@ test('실버 팰리스 출시 픽업은 Asia 서버 시각을 변환하고 KST �
   assert.equal(parseSilverPalaceArticle({ id: '180', title: '데뷔 공연', content: '최대 50회 진행 시 종료' }), undefined);
 });
 
+test('전반 픽업 두 건이 끝난 뒤 한국 시간 13시에 후반 픽업이 두 줄로 이어진다', () => {
+  const first = ['「개미의 복수」 기간 한정 공연', '「그녀의 마음, 용광로」 기간 한정 독백'].map((title, i) => {
+    const event = parseSilverPalaceArticle({ id: i ? '294' : '258', title,
+      content: '[오픈 기간] 서버 오픈 후 ~ 2027/1/4 11:59:59 (서버 시간)' });
+    assert.ok(event);
+    return event;
+  });
+  const banners = supplementSilverPalace(first).filter(e => e.kind === 'banner');
+  assert.equal(banners.length, 4);
+  const later = banners.filter(e => e.timeEvidence?.start?.basis === 'schedule-rule');
+  assert.equal(later.length, 2);
+  assert.ok(later.every(e => e.startAt === '2027-01-04T04:00:00.000Z' && e.timeEvidence?.end?.precision === 'date'));
+  assert.equal(packTimeRange(banners, dayNumber('2026-12-14'), dayNumber('2027-01-25')).length, 2);
+});
+
 test('개별 공지는 일정표의 같은 픽업을 대체하며 날짜만 있는 일정은 시각을 확정하지 않는다', () => {
   const event = parseSilverPalaceArticle({ id: '999', title: '「장미 전쟁」 기간 한정 독백 오프닝',
-    content: '[오픈 기간] 2027/1/4 12:00 ~ 2027/1/25 11:59 (서버 시간)' });
+    content: '[오픈 기간] 2027/1/4 14:30 ~ 2027/1/25 11:59 (서버 시간)' });
   assert.ok(event);
   const events = supplementSilverPalace([event]);
   assert.ok(events.every(isCalendarEvent));

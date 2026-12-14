@@ -55,9 +55,9 @@ export function parseSilverPalaceArticle(article: CollectionArticle, starts = ne
 }
 
 // 공식 1.0 일정표 이미지에서 양쪽 날짜가 표시된 구간만 보완한다.
-const chart: [string, CalendarEvent['kind'], string, string][] = [
-  ['핏빛 성상에 피어난 장미', 'banner', '2027-01-04', '2027-01-25'],
-  ['장미 전쟁', 'banner', '2027-01-04', '2027-01-25'],
+const chart: [string, CalendarEvent['kind'], string, string, string?][] = [
+  ['핏빛 성상에 피어난 장미', 'banner', '2027-01-04', '2027-01-25', '258'],
+  ['장미 전쟁', 'banner', '2027-01-04', '2027-01-25', '294'],
   ['개막 출석', 'event', '2026-12-14', '2027-01-25'],
   ['일상 조달', 'event', '2027-01-17', '2027-01-25'],
   ['브레인스토밍·제1회', 'challenge', '2026-12-14', '2027-01-11'],
@@ -75,9 +75,12 @@ function brainstormBoundary(day: string): TimeEvidence {
 
 export function supplementSilverPalace(events: CalendarEvent[]) {
   const sourceUrl = detail('210');
-  for (const [title, kind, from, to] of chart) {
+  for (const [title, kind, from, to, previousBannerId] of chart) {
     const challenge = kind === 'challenge';
-    const start: TimeEvidence = challenge ? brainstormBoundary(from)
+    // 전반 픽업의 12:59:59 KST 종료 직후를 후반 픽업의 예상 시작으로 사용한다.
+    const start: TimeEvidence = previousBannerId
+      ? { at: new Date(from + 'T13:00:00+09:00').toISOString(), basis: 'schedule-rule', precision: 'minute', sourceUrl: detail(previousBannerId) }
+      : challenge ? brainstormBoundary(from)
       : { at: new Date(from + 'T00:00:00+09:00').toISOString(), basis: 'official', precision: 'date', sourceUrl };
     const end: TimeEvidence = challenge ? brainstormBoundary(to)
       : { at: new Date(to + 'T23:59:59+09:00').toISOString(), basis: 'official', precision: 'date', sourceUrl };
@@ -88,6 +91,7 @@ export function supplementSilverPalace(events: CalendarEvent[]) {
     events.push({ id: 'silverpalace:chart:' + from + ':' + title, game: 'silverpalace', kind, title, startAt, endAt,
       sourceUrl, sourceLanguage: 'ko-kr', collectionMethod: 'announcement',
       description: challenge ? '공식 일정표의 날짜에 보조 자료와 서버 초기화 규칙을 적용한 예상 전환 시각입니다.'
+        : previousBannerId ? '전반 픽업 종료 시각을 기준으로 추정한 시작 시각입니다. 종료일은 공식 일정표 기준입니다.'
         : '1.0 버전 일정표 기준 · 정확한 시각 미공개',
       imageUrls: ['https://s.elementagames.com/official/image/' + image + '.jpg'],
       timeEvidence: { start, end } });
