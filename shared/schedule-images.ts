@@ -12,4 +12,5 @@ export const CUSTOM_SCHEDULE_IMAGES = {
   zenlessShiyuDefense: '/images/custom/zenless-shiyu-defense.png',
   zenlessDeadlyAssault: '/images/custom/zenless-deadly-assault.png',
   wuwaWeekly: '/images/custom/wuwa-weekly.png',
+  silverpalaceHilbertHotel: '/images/custom/silverpalace-hilbert-hotel.png',
 } as const;
