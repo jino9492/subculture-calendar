@@ -1,4 +1,5 @@
-import { isImageUrl, isRecord, type CalendarEvent, type EventKind, type GameId } from '../../../../shared/calendar';
+import type { HoyoGame } from './config';
+import { isImageUrl, isRecord, type CalendarEvent, type EventKind } from '../../../../shared/calendar';
 import type { CollectionIssue } from '../../../../shared/admin';
 import { createHash } from 'node:crypto';
 import { parseLocalDate, parseVersionEnd, stripHtml, DATE_PATTERN, type VersionBoundary } from '../parsers';
@@ -14,7 +15,7 @@ const collectNames = (value: unknown): string[] => Array.isArray(value)
   ? value.filter(isRecord).filter((item) => item.rarity === 5 || item.rarity === '5' || item.rarity === 'S')
     .flatMap((item) => typeof item.name === 'string' ? [item.name] : []) : [];
 
-export const parseHoyoCalendar = (game: Exclude<GameId, 'honkai' | 'wuwa' | 'endfield'>, data: unknown, sourceUrl: string, sourceLanguage: 'ko-kr' | 'en-us' = 'ko-kr') => {
+export const parseHoyoCalendar = (game: HoyoGame, data: unknown, sourceUrl: string, sourceLanguage: 'ko-kr' | 'en-us' = 'ko-kr') => {
   if (!isRecord(data) || !Array.isArray(data.events) || !Array.isArray(data.banners) || !Array.isArray(data.challenges)) {
     throw new Error('Unexpected calendar schema');
   }

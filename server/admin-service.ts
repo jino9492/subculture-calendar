@@ -9,6 +9,7 @@ const SOURCE_URLS = {
   zenless: 'https://api.ennead.cc/mihoyo/zenless/calendar?lang=ko-kr',
   wuwa: 'https://wutheringwaves.kurogames.com/kr/main/news',
   endfield: 'https://endfield.gryphline.com/ko-kr/news/',
+  silverpalace: 'https://silverpalace.elementagames.com/ko-kr/news',
 };
 export const getAdminData = async (calendar: CollectedCalendar, diagnostics: CollectionIssue[]) => {
   const issues = [...diagnostics];

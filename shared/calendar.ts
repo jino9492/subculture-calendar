@@ -1,6 +1,6 @@
 import { CUSTOM_SCHEDULE_IMAGES } from './schedule-images';
 
-export const GAME_IDS = ['honkai', 'genshin', 'starrail', 'zenless', 'wuwa', 'endfield'] as const;
+export const GAME_IDS = ['honkai', 'genshin', 'starrail', 'zenless', 'wuwa', 'endfield', 'silverpalace'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export const EVENT_KINDS = ['version', 'event', 'banner', 'challenge', 'weekly'] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];

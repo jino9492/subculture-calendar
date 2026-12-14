@@ -8,6 +8,7 @@ import { applyStarrailChallengeImages } from './starrail/custom/challenge-images
 import { buildZenlessWeeklySchedules } from './zenless/custom/weekly';
 import { applyZenlessChallengeImages } from './zenless/custom/challenge-images';
 import { mergeWuwaWeeklySchedules } from './wuwa/custom/weekly';
+import { buildSilverPalaceWeeklySchedules } from './silverpalace/custom/weekly';
 
 export const refreshCustomSchedules = (game: GameId, events: CalendarEvent[], now: number): CalendarEvent[] => {
   if (game === 'honkai') return mergeHonkaiRecurringSchedules(applyHonkaiTimeRules(events), now);
@@ -17,7 +18,8 @@ export const refreshCustomSchedules = (game: GameId, events: CalendarEvent[], no
   if (game === 'starrail') events = applyStarrailChallengeImages(events);
   if (game === 'zenless') events = applyZenlessChallengeImages(events);
   const weekly = game === 'starrail' ? buildStarrailWeeklySchedules(now)
-    : game === 'zenless' ? buildZenlessWeeklySchedules(now) : [];
+    : game === 'zenless' ? buildZenlessWeeklySchedules(now)
+    : game === 'silverpalace' ? buildSilverPalaceWeeklySchedules(now) : [];
   if (!weekly.length) return events;
   return [...events.filter((event) => !event.id.startsWith(`${game}:custom:weekly:`)), ...weekly];
 };

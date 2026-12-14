@@ -19,6 +19,23 @@ import { mergeWuwaWeeklySchedules } from '../src/features/collection/wuwa/custom
 const url = 'https://example.com/calendar';
 const now = Date.parse('2026-10-11T03:00:00Z');
 
+test('실버 팰리스 힐베르트 호텔은 월요일 05시에 완료 상태를 초기화하고 다음 주차를 추가한다', async () => {
+  let at = Date.parse('2026-12-21T04:59:59+09:00');
+  const collector = createCalendarCollector({ now: () => at, read: async () => undefined, write: async () => {},
+    fetcher: async () => ({ events: [], issues: [], skipped: 0, partial: false, message: '' }) });
+  const load = async () => (await collector.collectCalendar(false, { cause: 'request-expired', games: ['silverpalace'] })).calendar.events;
+  const before = await load();
+  const records = toggleCompletion([], before[0]!, before, at);
+  at += 1000;
+  const after = await load();
+  assert.equal(after.length, 5);
+  assert.ok(after.every(e => isCalendarEvent(e) && e.kind === 'weekly' && e.title === '힐베르트 호텔' && e.game === 'silverpalace'));
+  assert.equal(after[0]?.startAt, '2026-12-20T20:00:00.000Z');
+  assert.equal(before[1]?.id, after[0]?.id);
+  assert.equal(before[4]?.endAt, after[4]?.startAt);
+  assert.equal(completedEventIds(records, after).size, 0);
+});
+
 test('스타레일·젠존제 주간 일정은 월요일 한국 시간 05시에 주차 전환하고 매주 연속', () => {
   const reset = Date.parse('2026-10-12T05:00:00+09:00');
   for (const build of [buildStarrailWeeklySchedules, buildZenlessWeeklySchedules]) {

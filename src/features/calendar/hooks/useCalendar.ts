@@ -39,7 +39,7 @@ export const useCalendarStore = create<CalendarState>()(persist((set, get) => ({
   },
 }), {
   name: 'subculture-calendar-filters',
-  version: 4,
+  version: 5,
   migrate: migrateFilterPreferences,
   storage: createJSONStorage(() => ({
     getItem: (name) => {

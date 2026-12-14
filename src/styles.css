@@ -34,6 +34,7 @@
   --game-zenless-color: #855800;
   --game-wuwa-color: #166345;
   --game-endfield-color: #746100;
+  --game-silverpalace-color: #99416a;
   --kind-event-border: #1d4ed8;
   --kind-banner-border: #be185d;
   --kind-challenge-border: #9a3412;
@@ -67,6 +68,7 @@
   --game-zenless-color: #fde68a;
   --game-wuwa-color: #a7f3d0;
   --game-endfield-color: #fef08a;
+  --game-silverpalace-color: #ffacd3;
   --kind-event-border: #60a5fa;
   --kind-banner-border: #f472b6;
   --kind-challenge-border: #fb923c;
@@ -282,6 +284,7 @@
   .game-starrail { color: var(--game-starrail-color); border-color: currentColor; background-color: color-mix(in srgb, currentColor 13%, var(--color-panel)); }
   .game-zenless { color: var(--game-zenless-color); border-color: currentColor; background-color: color-mix(in srgb, currentColor 13%, var(--color-panel)); }
   .game-wuwa { color: var(--game-wuwa-color); border-color: currentColor; background-color: color-mix(in srgb, currentColor 13%, var(--color-panel)); }
+  .game-silverpalace { color: var(--game-silverpalace-color); border-color: currentColor; background-color: color-mix(in srgb, currentColor 13%, var(--color-panel)); }
   .game-endfield { color: var(--game-endfield-color); border-color: currentColor; background-color: color-mix(in srgb, currentColor 13%, var(--color-panel)); }
   .calendar-legend { @apply flex flex-wrap items-center gap-5 px-6 py-4 text-xs text-muted; }
   .calendar-legend > span { @apply flex items-center gap-2; }

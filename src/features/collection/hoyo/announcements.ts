@@ -1,12 +1,11 @@
-import { isRecord, type CalendarEvent, type GameId } from '../../../../shared/calendar';
+import { isRecord, type CalendarEvent } from '../../../../shared/calendar';
 import { parseLocalDate, stripHtml, type VersionBoundary } from '../parsers';
 import type { CollectionIssue } from '../../../../shared/admin';
 import { reconcileSchedules, isSameScheduleCycle, scheduleTitleKey } from '../reconciliation';
 import { parseHoyoTimeRange, ZONED_TIME_PATTERN } from '../time-evidence';
-import { HOYO_ANNOUNCEMENT_SETTINGS } from './config';
+import { HOYO_ANNOUNCEMENT_SETTINGS, type HoyoGame } from './config';
 import { supplementStarrailChallenges } from '../starrail/announcements';
 
-type HoyoGame = Exclude<GameId, 'honkai' | 'wuwa' | 'endfield'>;
 export interface Announcement { id: string; title: string; description: string; url: string }
 
 export const hoyoAnnouncementUrl = (game: HoyoGame, language: 'ko-kr' | 'en-us' = 'ko-kr') => {

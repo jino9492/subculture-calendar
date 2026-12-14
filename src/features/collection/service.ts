@@ -60,7 +60,7 @@ export const createCalendarCollector = (dependencies: { fetcher?: typeof fetchGa
       skipped: 0, issues: 0, added: 0, changed: 0, removedCandidates: 0, hadPrevious: Boolean(snapshot), summary: '실제 원본 수집 중' };
     await emitRun(run);
     try {
-      const result = await (dependencies.fetcher ?? fetchGame)(game);
+      const result = await (dependencies.fetcher ?? fetchGame)(game, snapshot?.events, started);
       const collected = result.events.length;
       result.events = restoreKnownScheduleNames(snapshot?.events ?? [], result.events);
       if (game === 'honkai') result.events = preserveHonkaiReferences(snapshot?.events ?? [], result.events);

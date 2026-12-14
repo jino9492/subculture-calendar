@@ -14,9 +14,10 @@ export const migrateFilterPreferences = (saved: unknown, version: number) => {
   const filters = restoreFilterPreferences(saved);
   let games = filters.games;
   if (version < 2 && games.length === 4 && !games.includes('honkai') && !games.includes('endfield')) games = [...games, 'endfield'];
-  if (version < 4 && GAME_IDS.filter((game) => game !== 'honkai').every((game) => games.includes(game))) {
+  if (version < 4 && GAME_IDS.filter((game) => game !== 'honkai' && game !== 'silverpalace').every((game) => games.includes(game))) {
     games = ['honkai', ...games.filter((game) => game !== 'honkai')];
   }
+  if (version < 5 && GAME_IDS.every((game) => game === 'silverpalace' || games.includes(game))) games = [...GAME_IDS];
   return { games, kinds: version < 3 && filters.kinds.includes('challenge') && !filters.kinds.includes('weekly')
     ? [...filters.kinds, 'weekly' as const] : filters.kinds };
 };

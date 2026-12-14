@@ -1,4 +1,5 @@
-import { isImageUrl, isRecord, type CalendarEvent, type GameId } from '../../../shared/calendar';
+import type { HoyoGame } from './hoyo/config';
+import { isImageUrl, isRecord, type CalendarEvent } from '../../../shared/calendar';
 import type { CollectionIssue } from '../../../shared/admin';
 import { parseLocalDate } from './parsers';
 import { fetchJson } from './http';
@@ -23,7 +24,7 @@ export const structuredDate = (value: unknown) => {
   return parseLocalDate(value.replace('T', ' '), 8);
 };
 
-export const learnStructuredActivityNames = (game: Exclude<GameId, 'honkai' | 'wuwa' | 'endfield'>, original: unknown, names: KoreanNames,
+export const learnStructuredActivityNames = (game: HoyoGame, original: unknown, names: KoreanNames,
   koreanAnnouncements: Announcement[] = [], originalAnnouncements: Announcement[] = []): KoreanNames => {
   const linked = isRecord(original) ? attachHoyoNames(game, original, names, 'ko-kr') : {};
   const result = { ...names };
@@ -89,7 +90,7 @@ export const learnStructuredActivityNames = (game: Exclude<GameId, 'honkai' | 'w
   return result;
 };
 
-export const parseStructuredActivities = (raw: unknown, sourceUrl: string, game: Exclude<GameId, 'honkai' | 'wuwa'> = 'zenless', names: KoreanNames = {}) => {
+export const parseStructuredActivities = (raw: unknown, sourceUrl: string, game: keyof typeof SRA_GAMES = 'zenless', names: KoreanNames = {}) => {
   if (!isRecord(raw) || !Array.isArray(raw.activities)) throw new Error('Invalid activity calendar');
   const events: CalendarEvent[] = [];
   const issues: CollectionIssue[] = [];
@@ -122,7 +123,7 @@ export const parseStructuredActivities = (raw: unknown, sourceUrl: string, game:
   return { events, issues };
 };
 
-export const supplementStructuredVersion = (events: CalendarEvent[], raw: unknown, sourceUrl: string, game: Exclude<GameId, 'honkai' | 'wuwa'>) => {
+export const supplementStructuredVersion = (events: CalendarEvent[], raw: unknown, sourceUrl: string, game: keyof typeof SRA_GAMES) => {
   if (!isRecord(raw) || typeof raw.version !== 'string' || !/^\d+\.\d+$/.test(raw.version) || !Array.isArray(raw.activities)) throw new Error('Invalid activity calendar');
   const startAt = structuredDate(raw.startTime);
   const endAt = structuredDate(raw.endTime);
@@ -142,7 +143,7 @@ export const supplementStructuredVersion = (events: CalendarEvent[], raw: unknow
   });
 };
 
-export const fetchStructuredVersion = async (game: Exclude<GameId, 'honkai' | 'wuwa'>) => {
+export const fetchStructuredVersion = async (game: keyof typeof SRA_GAMES) => {
   const url = new URL(`activity/${SRA_GAMES[game]}-en-US.json`, process.env.SRA_API_BASE ?? 'https://starrailassistant.top/api/v1/');
   try { return { raw: await fetchJson(url), sourceUrl: url.href }; }
   catch (error) { console.error(`[${game}] original version API unavailable`, error); return null; }
